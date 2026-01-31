@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+/* Brand Guidelines - Study Buddy Chat App */
+:root {
+  /* Primary Colors */
+  --primary: #4F46E5;
+  --primary-light: #6366F1;
+  --primary-lighter: #EEF2FF;
+  
+  /* Background Colors */
+  --background: #F9FAFB;
+  --surface: #FFFFFF;
+  
+  /* Text Colors */
+  --text-main: #111827;
+  --text-muted: #6B7280;
+  --text-dark: #1F2937;
+  
+  /* Chat Bubble Colors */
+  --bubble-user-bg: #4F46E5;
+  --bubble-user-text: #FFFFFF;
+  --bubble-ai-bg: #FFFFFF;
+  --bubble-ai-text: #1F2937;
+  --bubble-ai-border: #E5E7EB;
+  
+  /* Status Colors */
+  --error: #EF4444;
+  --success: #10B981;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-primary-lighter: var(--primary-lighter);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-text-dark: var(--text-dark);
+  --color-bubble-user-bg: var(--bubble-user-bg);
+  --color-bubble-user-text: var(--bubble-user-text);
+  --color-bubble-ai-bg: var(--bubble-ai-bg);
+  --color-bubble-ai-text: var(--bubble-ai-text);
+  --color-bubble-ai-border: var(--bubble-ai-border);
+  --color-error: var(--error);
+  --color-success: var(--success);
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-main);
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+/* Smooth page transitions */
+.page-transition {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Upload Zone Styles */
+.upload-zone {
+  background: var(--primary-lighter);
+  border: 2px dashed var(--primary-light);
+  transition: all 0.2s ease;
+}
+
+.upload-zone:hover,
+.upload-zone.drag-over {
+  border-color: var(--primary);
+  background: rgba(79, 70, 229, 0.1);
+  transform: scale(1.01);
+}
+
+/* Typing indicator animation */
+@keyframes bounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-4px);
+  }
+}
+
+.typing-dot {
+  animation: bounce 1.4s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
